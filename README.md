@@ -1,9 +1,9 @@
 # Lumina Webworks
 
 The site for Lumina Webworks, a two-person studio building websites and native
-apps for Indian founders. Six marketing routes, three case studies, and an
-enquiry form that stores leads and emails a notification without depending on a
-third-party form service.
+apps for Indian founders. Eleven pages, three case studies, and an enquiry form
+that stores leads and emails a notification without depending on a third-party
+form service.
 
 Next.js 16 (App Router) · React 19 · Tailwind 4 · TypeScript · PostgreSQL and
 SMTP, both optional at development time.
