@@ -15,7 +15,7 @@ export function Footer() {
                 </span>
               </span>
             </p>
-            <p className="mono" style={{ color: "var(--color-ink-2)" }}>
+            <p className="mono foot-tagline">
               Design, build and run websites and apps.
             </p>
             <p className="meta" style={{ marginTop: 12 }}>

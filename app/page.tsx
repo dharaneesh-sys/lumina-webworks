@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SpecSheet } from "@/components/spec-sheet";
 import { facts, projects } from "@/content/projects";
@@ -14,58 +13,63 @@ const steps = [
 const offers = [
   {
     name: "Launch site",
-    body: "A five to eight page site designed from scratch, deployed and handed over. From ₹45,000, three to four weeks.",
+    body: "A five to eight page site designed from scratch, deployed and handed over.",
+    price: "From ₹45,000 · 3–4 weeks",
   },
   {
     name: "Product build",
-    body: "A web app and a native app on one backend. From ₹3,50,000, eight to twelve weeks.",
+    body: "A web app and a native app on one backend.",
+    price: "From ₹3,50,000 · 8–12 weeks",
   },
 ];
 
 export default function HomePage() {
   return (
     <main id="main">
-      <section
-        className="wrap"
-        style={{ paddingBlock: "clamp(48px, 8vw, 104px)" }}
-      >
-        <h1 className="display hero-in">
-          We build the website and the app.
-          <span className="display-dim block">One team, both.</span>
-        </h1>
+      <section className="dark">
+        <div
+          className="wrap"
+          style={{ paddingBlock: "clamp(36px, 5vw, 88px) clamp(44px, 6vw, 96px)" }}
+        >
+          <p className="kicker">Independent studio — websites and native apps</p>
 
-        <p className="lede hero-in-2" style={{ marginTop: 28 }}>
-          Two people, one team. We design, build, deploy and maintain websites
-          and native apps — so there is no gap between the site and the app
-          where the API was supposed to be.
-        </p>
+          <h1 className="display">
+            We build the website
+            <br className="sm-break" /> and the app.
+            <span className="display-alt">One team, both.</span>
+          </h1>
 
-        <div className="cta-row hero-in-3" style={{ marginTop: 32 }}>
-          <Link className="btn btn-primary" href="/start">
-            Start a project
-          </Link>
-          <Link className="btn btn-secondary" href="/work">
-            See the work
-          </Link>
+          <p className="lede" style={{ marginTop: 30 }}>
+            Two people, one team. We design, build, deploy and maintain websites
+            and native apps — so there is no gap between the site and the app
+            where the API was supposed to be.
+          </p>
+
+          <div className="cta-row" style={{ marginTop: 30 }}>
+            <Link className="btn btn-primary" href="/start">
+              Start a project
+            </Link>
+            <Link className="btn btn-secondary" href="/work">
+              See the work
+            </Link>
+          </div>
+
+          <p className="meta" style={{ marginTop: 28 }}>
+            Websites from ₹45,000 · Product builds from ₹3,50,000 · Replies in
+            one business day
+          </p>
         </div>
-
-        <p className="meta hero-in-3" style={{ marginTop: 24 }}>
-          Websites from ₹45,000 · Product builds from ₹3,50,000 · Replies in one
-          business day
-        </p>
       </section>
 
       <section className="wrap section">
         <div className="split">
           <SectionHeader index="01" title="Two vendors, one seam" />
-          <Reveal>
-            <p className="lede" style={{ color: "var(--color-ink)" }}>
-              You need a site that explains the company and an app your
-              customers will actually open. Split that between two vendors and
-              you get two timelines, two invoices, and an integration nobody
-              owns. We do both, so the seam is our problem, not yours.
-            </p>
-          </Reveal>
+          <p className="lede" style={{ color: "var(--color-ink)" }}>
+            You need a site that explains the company and an app your customers
+            will actually open. Split that between two vendors and you get two
+            timelines, two invoices, and an integration nobody owns. We do both,
+            so the seam is our problem, not yours.
+          </p>
         </div>
       </section>
 
@@ -75,17 +79,20 @@ export default function HomePage() {
           <div
             style={{
               display: "grid",
-              gap: 32,
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: 36,
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
             }}
           >
             {offers.map((offer) => (
-              <Reveal key={offer.name}>
+              <div key={offer.name} style={{ borderTop: "1px solid var(--color-rule)", paddingTop: 12 }}>
                 <h3 className="h2">{offer.name}</h3>
-                <p style={{ marginTop: 12, color: "var(--color-ink-2)" }}>
+                <p style={{ marginTop: 8, color: "var(--color-ink-2)" }}>
                   {offer.body}
                 </p>
-              </Reveal>
+                <p className="meta" style={{ marginTop: 12 }}>
+                  {offer.price}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -94,10 +101,8 @@ export default function HomePage() {
       <section className="wrap section">
         <SectionHeader index="03" title="Three builds, in detail" />
         <div className="spec-grid">
-          {projects.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 60}>
-              <SpecSheet project={project} />
-            </Reveal>
+          {projects.map((project) => (
+            <SpecSheet key={project.slug} project={project} />
           ))}
         </div>
       </section>
@@ -110,7 +115,7 @@ export default function HomePage() {
               <span className="step-name">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <strong style={{ fontWeight: 500 }}>{step.name}</strong>
+              <strong>{step.name}</strong>
               <span style={{ color: "var(--color-ink-2)", fontSize: "0.9375rem" }}>
                 {step.detail}
               </span>
@@ -119,21 +124,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingBottom: 64 }}>
-        <div className="facts">
-          {facts.map((fact) => (
-            <span className="fact" key={fact}>
-              {fact}
-            </span>
-          ))}
+      <section className="strip">
+        <div className="wrap">
+          <div className="facts">
+            {facts.map((fact) => (
+              <span className="fact" key={fact}>
+                {fact}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="wrap section">
-        <h2 className="h1" style={{ maxWidth: "18ch" }}>
+      <section className="wrap section" style={{ paddingBottom: "clamp(56px, 7vw, 104px)" }}>
+        <p className="kicker">Start here</p>
+        <h2 className="display" style={{ marginTop: 14 }}>
           Tell us what you&apos;re building.
         </h2>
-        <p className="lede" style={{ marginTop: 16 }}>
+        <p className="lede" style={{ marginTop: 22 }}>
           One call, then a written scope within five days. One of us answers
           every message.
         </p>
@@ -141,10 +149,7 @@ export default function HomePage() {
           <Link className="btn btn-primary" href="/start">
             Start a project
           </Link>
-          <a
-            className="btn btn-secondary"
-            href="mailto:hello@luminawebworks.com"
-          >
+          <a className="btn btn-secondary" href="mailto:hello@luminawebworks.com">
             hello@luminawebworks.com
           </a>
         </div>

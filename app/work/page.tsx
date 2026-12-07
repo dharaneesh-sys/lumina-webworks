@@ -28,7 +28,7 @@ export default function WorkPage() {
       </section>
 
       <section className="wrap" style={{ paddingBottom: 64 }}>
-        <div style={{ display: "grid", gap: 24 }}>
+        <div style={{ display: "grid", gap: 40, maxWidth: 760 }}>
           {projects.map((project) => (
             <div key={project.slug}>
               <SpecSheet project={project} />
