@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lumina Webworks">
+  <rect width="64" height="64" fill="#FBFAF7" />
+  <path d="M24 16v32h20" fill="none" stroke="#131210" stroke-width="6" stroke-linecap="square" />
+  <circle cx="47" cy="48" r="5" fill="#C2410C" />
+</svg>
